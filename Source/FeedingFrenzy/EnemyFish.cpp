@@ -1,6 +1,7 @@
 #include "EnemyFish.h"
 
 #include <string>
+#include "FishMovementComponent.h"
 
 #include "Kismet/KismetMathLibrary.h"
 
@@ -19,30 +20,15 @@ AEnemyFish::AEnemyFish()
 	FishMesh->SetupAttachment(CapsuleCollision);
 
 	// Movement
-	FishMovement = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("FloatingMovement"));
-	FishMovement->Acceleration = 200.f;
-	FishMovement->MaxSpeed = 200.f;
+	FishMovement = CreateDefaultSubobject<UFishMovementComponent>(TEXT("FishMovement"));
 	FMath::RandBool() ? DirectionX = 1.f : DirectionX = -1.f;
+	
 }
 
 void AEnemyFish::ChangeDirection()
 {
 	float maxRandSpeed = FMath::RandRange(200.f, 950.f);
-	FishMovement->MaxSpeed = FishMovement->GetMaxSpeed() + FMath::RandRange(-100,100);
-	if (FishMovement->GetMaxSpeed() < 50)
-	{
-		FishMovement->MaxSpeed = 100.f;
-	}
-	if(DirectionCounter<5)
-	{
-		DirectionCounter++;
-		DirectionZ = FMath::RandRange(-0.2f, 0.2f);
-	}
-	else
-	{
-		DirectionCounter = 0;
-		DirectionX = DirectionX * -1.f;
-	}
+	
 
 	FVector loc = GetActorLocation();
 	if (loc.X > 2500.f)
@@ -90,7 +76,7 @@ void AEnemyFish::Tick(float DeltaTime)
 
 
 	// Movement
-	FishMovement->AddInputVector(MovementDirection);
+	
 	
 	// Smooth orient to movement
 	if (GetVelocity().Size()>20)
@@ -102,9 +88,4 @@ void AEnemyFish::Tick(float DeltaTime)
 
 }
 
-void AEnemyFish::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
-{
-	Super::SetupPlayerInputComponent(PlayerInputComponent);
-
-}
 

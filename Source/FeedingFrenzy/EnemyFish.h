@@ -6,15 +6,16 @@
 #include "GameFramework/Pawn.h"
 #include "EnemyFish.generated.h"
 
+class UFishMovementComponent;
+
 UCLASS()
-class FEEDINGFRENZY_API AEnemyFish : public APawn
+class FEEDINGFRENZY_API AEnemyFish : public AActor
 {
 	GENERATED_BODY()
 
 public:
 	AEnemyFish();
 	virtual void Tick(float DeltaTime) override;
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	// Collision
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
@@ -24,12 +25,14 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	class USkeletalMeshComponent* FishMesh;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UFishMovementComponent* FishMovement;
+
 	// Movement
 	FVector MovementDirection;
 	int32 DirectionCounter = 0;
 	float DirectionX = 1.0f;
 	float DirectionZ = 0.0f;
-	UFloatingPawnMovement* FishMovement;
 	FTimerHandle DirectionTimer;
 	void ChangeDirection();
 
